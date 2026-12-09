@@ -343,23 +343,35 @@ declare namespace express {
     body: Buffer;
   }
 
+  // Express builds a helper for every verb in http.METHODS; these are the
+  // ones @types/express leaves out.
+  interface VerbHelpers {
+    acl: e.IRouterMatcher<this>;
+    bind: e.IRouterMatcher<this>;
+    mkcalendar: e.IRouterMatcher<this>;
+    rebind: e.IRouterMatcher<this>;
+    source: e.IRouterMatcher<this>;
+    unbind: e.IRouterMatcher<this>;
+  }
+
   export interface Application
-    extends Omit<
-      e.Application,
-      | 'listen'
-      | 'set'
-      | 'enable'
-      | 'disable'
-      | 'enabled'
-      | 'disabled'
-      | 'use'
-      | 'on'
-      | 'once'
-      | 'addListener'
-      | 'removeListener'
-      | 'off'
-      | 'emit'
-    > {
+    extends VerbHelpers,
+      Omit<
+        e.Application,
+        | 'listen'
+        | 'set'
+        | 'enable'
+        | 'disable'
+        | 'enabled'
+        | 'disabled'
+        | 'use'
+        | 'on'
+        | 'once'
+        | 'addListener'
+        | 'removeListener'
+        | 'off'
+        | 'emit'
+      > {
     listen(port?: number, hostname?: string, callback?: () => void): this;
     listen(port?: number, callback?: () => void): this;
     listen(callback?: () => void): this;
@@ -370,6 +382,10 @@ declare namespace express {
     // another transport (a WebSocket frame, a queue message) and for driving
     // the stack in tests without binding a port.
     inject(options?: InjectOptions): Promise<InjectResponse>;
+
+    // Express's app.handle, which @types/express leaves out: runs a request
+    // through this app, then calls `done` with any error it hands back.
+    handle(req: e.Request, res: e.Response, done?: e.NextFunction): void;
 
     // Sub-app mounting. A u-expresso `Application` overrides `listen` to return
     // `this` (uWS semantics, not a Node `http.Server`), so it is NOT assignable
@@ -433,6 +449,8 @@ declare namespace express {
       setting: T,
       value: T extends AppBuiltInBooleanSettings ? boolean : unknown,
     ): this;
+    // The name alone reads the setting back, as Express's app.set(name) does.
+    set<T extends AppBuiltInSettings>(setting: T): unknown;
 
     // Typed events. listen() reports a failed bind asynchronously via an
     // 'error' event (an Error with a `.code`, e.g. EADDRINUSE) — not a sync
@@ -511,7 +529,12 @@ declare namespace express {
   export import RequestHandler = e.RequestHandler;
   export import RequestParamHandler = e.RequestParamHandler;
   export import Response = e.Response;
-  export import Router = e.Router;
+  export interface Router extends e.Router, VerbHelpers {
+    // Express's Router.handle, which @types/express leaves out: runs a request
+    // through this router, then calls `done` with any error it hands back.
+    handle(req: e.Request, res: e.Response, done: e.NextFunction): void;
+  }
+  export function Router(options?: e.RouterOptions): Router;
   export import Send = e.Send;
 
   // additional uws declarations
