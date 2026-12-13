@@ -1,6 +1,6 @@
 {
   "name": "@jimmyolo/u-expresso",
-  "version": "2.11.1",
+  "version": "2.11.2",
   "description": "☄️ fast http server, based on μWebSockets.js. save your time ☕",
   "lint-staged": {
     "src/**/*.{js,ts}": "aube exec biome check --write --no-errors-on-unmatched"
