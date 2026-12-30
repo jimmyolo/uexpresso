@@ -3,7 +3,6 @@
 import type {Worker as ClusterWorker} from 'node:cluster';
 import type {Worker as ThreadsWorker} from 'node:worker_threads';
 
-// import uws from 'uWebSockets.js';
 import uws from '@jimmyolo/uws.js';
 import e from 'express';
 
@@ -319,7 +318,6 @@ declare namespace express {
     | Application
     | Array<e.RequestHandler | e.ErrorRequestHandler | Application>;
 
-  // export import Application = e.Application;
   export interface InjectOptions {
     method?: string;
     /** Path, optionally with a query string. */
@@ -495,7 +493,6 @@ declare namespace express {
   export import Errback = e.Errback;
   export import ErrorRequestHandler = e.ErrorRequestHandler;
 
-  // export import Express = e.Express;
   // Omit the methods that Application overrides so vanilla Express's loose
   // overloads (e.g. `set(setting: string, val: unknown)`) don't leak back in
   // through the intersection and defeat Application's narrowed generics.
@@ -537,7 +534,6 @@ declare namespace express {
   export function Router(options?: e.RouterOptions): Router;
   export import Send = e.Send;
 
-  // additional uws declarations
   // https://unetworking.github.io/uWebSockets.js/generated/index.html
   export {uws};
 }
