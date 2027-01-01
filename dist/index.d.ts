@@ -136,14 +136,13 @@ declare namespace express {
    * is then replaced. Any other value throws a `TypeError` in the worker.
    */
   export type ClusterWorkerCallback = () =>
-    | ClusterWorkerResult
-    | PromiseLike<ClusterWorkerResult>;
+    ClusterWorkerResult | PromiseLike<ClusterWorkerResult>;
   /**
    * Fork-only. What a worker callback returns, or what its promise resolves
    * to. `null` is nothing, as `undefined` is.
    */
   export type ClusterWorkerResult =
-    // biome-ignore lint/suspicious/noConfusingVoidType: `undefined` here would refuse a function declared to return void
+    // `undefined` here would refuse a function declared to return void
     void | null | ClusterClosable | readonly ClusterClosable[];
   /**
    * Fork-only. Serves one port from several processes. The primary forks the
@@ -257,8 +256,7 @@ declare namespace express {
    * then replaced.
    */
   export type ThreadsWorkerCallback = () =>
-    | ThreadsServable
-    | PromiseLike<ThreadsServable>;
+    ThreadsServable | PromiseLike<ThreadsServable>;
   /**
    * Fork-only. Serves one port from several worker threads. The main thread
    * starts the threads on the entry file and gets a supervisor, whose
@@ -353,7 +351,8 @@ declare namespace express {
   }
 
   export interface Application
-    extends VerbHelpers,
+    extends
+      VerbHelpers,
       Omit<
         e.Application,
         | 'listen'
